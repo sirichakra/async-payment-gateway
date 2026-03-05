@@ -1,0 +1,32 @@
+const express = require("express");
+const crypto = require("crypto");
+
+const app = express();
+app.use(express.json());
+
+app.post("/webhook", (req, res) => {
+
+  const signature = req.headers["x-webhook-signature"];
+
+  const payload = JSON.stringify(req.body);
+
+  const expected = crypto
+    .createHmac("sha256", "whsec_test_abc123")
+    .update(payload)
+    .digest("hex");
+
+  if (signature !== expected) {
+    console.log("❌ Invalid signature");
+    return res.status(401).send("Invalid signature");
+  }
+
+  console.log("✅ Webhook verified:", req.body.event);
+  console.log("Payment ID:", req.body.data.payment.id);
+
+  res.send("OK");
+
+});
+
+app.listen(4000, () => {
+  console.log("Webhook receiver running on port 4000");
+});

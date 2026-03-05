@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Demo Payment</title>
+<script src="checkout.js"></script>
+</head>
+
+<body>
+
+<h2>Buy Product</h2>
+
+<button id="pay">Pay ₹500</button>
+
+<script>
+
+document.getElementById("pay").onclick = function(){
+
+  const checkout = new PaymentGateway({
+
+    key: "key_test_abc123",
+
+    amount: 50000,
+
+    currency: "INR",
+
+    handler: function(response){
+
+      alert("Payment Successful: " + response.payment_id);
+
+    }
+
+  });
+
+  checkout.open();
+
+}
+
+</script>
+
+</body>
+</html>
